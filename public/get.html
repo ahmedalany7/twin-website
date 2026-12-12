@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin – Our Love World · تحميل التطبيق</title>
+<meta name="description" content="Twin – Our Love World: مساحة خاصة لشخصين. حمّل التطبيق من Google Play.">
+<meta property="og:title" content="Twin – Our Love World">
+<meta property="og:description" content="مساحة خاصة لشخصين: ذكريات ورسائل وألعاب وعالم يكبر معكما.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Download link for Instagram stories and other apps that refuse a direct Play link (owner, 2026-12-13).
+     Android: opens the Play Store app itself (intent with a web fallback); anything else goes to the Play web page.
+     ?s=<source> (letters, digits, - and _ only) is passed to Play as utm_source, so installs per source show in Play Console. -->
+<style>
+  html,body{margin:0;height:100%;background:#0a0b1e;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  .box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;gap:14px}
+  .logo{width:84px;height:84px}
+  h1{font-size:22px;margin:4px 0 0}
+  p{margin:0;color:#c9c9e3;font-size:15px;line-height:1.6}
+  .btn{display:inline-block;margin-top:10px;padding:14px 28px;border-radius:999px;background:#ff8aa8;color:#0a0b1e;font-weight:700;font-size:17px;text-decoration:none}
+  .small{font-size:13px;color:#8d8db0}
+</style>
+</head>
+<body>
+<main class="box">
+  <img class="logo" src="favicon.svg" alt="Twin">
+  <h1>Twin – Our Love World</h1>
+  <p>جارٍ فتح Google Play…<br><span class="small">Opening Google Play…</span></p>
+  <a id="go" class="btn" href="https://play.google.com/store/apps/details?id=com.twin.ourloveworld">حمّل من Google Play</a>
+  <p class="small">إن لم يُفتح المتجر تلقائيًا، اضغط الزر.</p>
+</main>
+<script>
+(function () {
+  var pkg = 'com.twin.ourloveworld';
+  var m = /[?&]s=([A-Za-z0-9_-]{1,40})/.exec(location.search);
+  var ref = 'utm_source=' + (m ? m[1] : 'site') + '&utm_medium=link';
+  var web = 'https://play.google.com/store/apps/details?id=' + pkg + '&referrer=' + encodeURIComponent(ref);
+  var android = /Android/i.test(navigator.userAgent);
+  var target = android
+    ? 'intent://details?id=' + pkg + '&referrer=' + encodeURIComponent(ref) + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
+    : web;
+  var go = document.getElementById('go');
+  go.href = target;
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
